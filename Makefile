@@ -3,14 +3,24 @@ CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -pedantic
 LDLIBS = -lcryptopp
 
 OBJECTS = src/user_interface.o src/data_reader.o src/authenticator.o src/communicator.o src/data_writer.o
+TEST_OBJECTS = $(patsubst %.cpp,%.o,$(wildcard tests/*.cpp))
 
 vclient: src/main.o $(OBJECTS)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDLIBS)
 
+unit_tests: $(TEST_OBJECTS) $(OBJECTS)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDLIBS) -lUnitTest++
+
 src/%.o: src/%.cpp src/*.h
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-clean:
-	rm -f vclient src/*.o
+tests/%.o: tests/%.cpp src/*.h
+	$(CXX) $(CXXFLAGS) -Isrc -c $< -o $@
 
-.PHONY: clean
+test: unit_tests
+	./unit_tests
+
+clean:
+	rm -f vclient unit_tests src/*.o tests/*.o
+
+.PHONY: test clean
