@@ -20,7 +20,15 @@ tests/%.o: tests/%.cpp src/*.h
 test: unit_tests
 	./unit_tests
 
-clean:
-	rm -f vclient unit_tests src/*.o tests/*.o
+acceptance: vclient
+	./acceptance/acceptance.sh
 
-.PHONY: test clean
+doc:
+	doxygen Doxyfile
+	$(MAKE) -C doc/latex
+	cp doc/latex/refman.pdf doc/vclient_reference.pdf
+
+clean:
+	rm -rf vclient unit_tests src/*.o tests/*.o doc acceptance.log
+
+.PHONY: test acceptance doc clean

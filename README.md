@@ -6,12 +6,16 @@
 - результаты: двоичный файл (uint32_t количество + int64_t значения);
 - аутентификация: SHA-224, соль генерирует клиент.
 
-Требуются g++, make, Crypto++ (`libcrypto++-dev`) и UnitTest++ (`libunittest++-dev`).
+Требуются g++, make, Crypto++ (`libcrypto++-dev`), UnitTest++ (`libunittest++-dev`), Doxygen.
 
 | Команда | Назначение |
 |---|---|
 | `make` | сборка `vclient` |
 | `make test` | модульные тесты |
+| `make acceptance` | приемочные тесты (нужен запущенный сервер на 127.0.0.1:33333) |
+| `make doc` | документация в `doc/html` и `doc/vclient_reference.pdf` |
+
+Пример запуска:
 
 ```
 ./vclient -a 127.0.0.1 -p 33333 -i vectors.txt -o result.bin -c ~/.config/vclient.conf

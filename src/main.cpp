@@ -1,3 +1,9 @@
+/*!
+ * \file main.cpp
+ * \brief Главный модуль: создание объектов и обработка исключений.
+ * \author Андриянов М.А.
+ * \date 2026
+ */
 #include "authenticator.h"
 #include "communicator.h"
 #include "data_reader.h"
@@ -9,6 +15,12 @@
 
 namespace {
 
+/*!
+ * \brief Выполняет сеанс с сервером: аутентификацию и вычисления.
+ * \param options настройки запуска.
+ * \param vectors векторы для обработки.
+ * \return результаты вычислений.
+ */
 NumberVector process(const Options& options, const VectorList& vectors)
 {
     const Authenticator authenticator =
@@ -21,6 +33,13 @@ NumberVector process(const Options& options, const VectorList& vectors)
 
 }
 
+/*!
+ * \brief Точка входа: разбор параметров, чтение данных, обмен с сервером,
+ * запись результатов.
+ * \param argc число аргументов.
+ * \param argv аргументы командной строки.
+ * \return 0 — успех или выдана справка, 1 — ошибка.
+ */
 int main(int argc, char* argv[])
 {
     try {

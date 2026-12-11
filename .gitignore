@@ -1,3 +1,5 @@
 vclient
 unit_tests
 *.o
+doc/
+acceptance.log
